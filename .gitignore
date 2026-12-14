@@ -1,6 +1,5 @@
 # Build output (see README)
 publish/
-installer/Output/
 
 # .NET build output (all projects)
 bin/

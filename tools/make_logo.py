@@ -1,11 +1,10 @@
 """Draws the Tradewatch logo (a small blue pocket watch tilted to the right, green hands, black
-background) and writes every icon both apps use, from this one drawing:
+background) and writes every icon the Android app uses, from this one drawing:
 
   Tradewatch.Mobile/Resources/AppIcon/appicon.svg    Android icon background (black)
   Tradewatch.Mobile/Resources/AppIcon/appiconfg.svg  Android icon foreground (the watch)
   Tradewatch.Mobile/Resources/Splash/splash.svg      the watch shown while the app starts
   docs/logo.svg, docs/logo.png                       the full logo (README, website)
-  Tradewatch/app.ico                                 Windows exe/installer icon, 16-256 px
 
 Usage (from the repo root):  python tools/make_logo.py
 Needs Pillow and Google Chrome (used headless to turn the SVG into pixels).
@@ -96,9 +95,6 @@ def main():
     big = render(full, 512)
     big.save(os.path.join(ROOT, "docs", "logo.png"))
     print("wrote docs/logo.png")
-    big.resize((256, 256), Image.LANCZOS).save(
-        os.path.join(ROOT, "Tradewatch", "app.ico"), sizes=[(s, s) for s in (16, 24, 32, 48, 64, 128, 256)])
-    print("wrote Tradewatch/app.ico")
 
 
 if __name__ == "__main__":
